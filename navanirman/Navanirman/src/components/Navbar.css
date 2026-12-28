@@ -1,0 +1,724 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+:root {
+  --nn-maroon: #6e0a0e;
+  --nn-maroon-dark: #4a0609;
+  --nn-green: #8aac0b;
+  --nn-ink: #1d1d1f;
+}
+
+/* ---------- Header wrapper ---------- */
+.nn-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  font-family: "Montserrat", system-ui, sans-serif;
+  text-align: left;
+}
+
+/* full width: logo on the far left, menu on the far right */
+.nn-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+/* ---------- Top strip ---------- */
+.nn-topbar {
+  background: var(--nn-maroon-dark);
+  color: #fff;
+  font-size: 13px;
+  height: 36px;
+  overflow: hidden;
+}
+.nn-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  gap: 24px;
+}
+.nn-topbar-contact {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 22px;
+}
+.nn-topbar-contact a,
+.nn-topbar-contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+.nn-topbar-contact a:hover {
+  opacity: 1;
+  color: var(--nn-green);
+}
+
+/* ---------- Updates ticker (moves left -> right) ---------- */
+.nn-ticker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+.nn-ticker-label {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--nn-green);
+  color: var(--nn-ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nn-ticker-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+.nn-ticker-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: nn-ticker-move 50s linear infinite; /* smaller = faster */
+}
+.nn-ticker-window:hover .nn-ticker-track {
+  animation-play-state: paused;
+}
+.nn-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 48px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+.nn-ticker-item::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--nn-green);
+}
+@keyframes nn-ticker-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Main bar ---------- */
+.nn-nav {
+  position: relative;
+  background: #fff;
+  transition: box-shadow 0.3s ease;
+}
+/* one thin line under the header */
+.nn-nav {
+  border-bottom: 1px solid #ece8e5;
+}
+.nn-header.is-scrolled .nn-nav {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+.nn-nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+}
+
+.nn-logo {
+  flex: 0 0 auto;
+}
+
+.nn-logo img {
+  display: block;
+  height: 50px;
+  width: auto;
+}
+
+.nn-links {
+  display: contents;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nn-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 1.7vw, 32px);
+  margin-left: auto;
+}
+.nn-nav-menu > .nn-links > li {
+  min-width: 0;
+}
+.nn-link {
+  position: relative;
+  display: block;
+  padding: 10px 4px;
+  color: #3a3a40;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+/* small centred line under the active / hovered link */
+.nn-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 22px;
+  height: 3px;
+  margin-left: -11px;
+  border-radius: 3px;
+  background: var(--nn-green);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.nn-link:hover,
+.nn-link.active {
+  color: var(--nn-maroon);
+}
+.nn-link:hover::after,
+.nn-link.active::after {
+  transform: scaleX(1);
+}
+
+/* "Get Quote" button */
+.nn-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: var(--nn-maroon);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(110, 10, 14, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.nn-cta:hover {
+  background: var(--nn-maroon-dark);
+  transform: translateY(-1px);
+}
+.nn-cta svg {
+  transition: transform 0.2s ease;
+}
+.nn-cta:hover svg {
+  transform: translateX(3px);
+}
+
+.nn-toggle {
+  display: none;
+  margin-left: auto;
+  padding: 8px;
+  background: none;
+  border: 0;
+  color: var(--nn-maroon);
+  cursor: pointer;
+}
+.nn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid #e4dfdc;
+  border-radius: 8px;
+  background: #fff;
+  color: #3a3a40;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.nn-theme-toggle:hover {
+  border-color: var(--nn-maroon);
+  color: var(--nn-maroon);
+}
+
+/* ---------- "Our Developments" drop-down ---------- */
+.nn-dev {
+  position: relative;
+}
+/* the button looks the same as the other menu links */
+.nn-dev-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nn-dev-btn::after {
+  margin-left: -19px;
+}
+/* arrow turns over when the menu is open */
+.nn-dev-arrow {
+  transition: transform 0.25s ease;
+}
+.nn-dev.is-open .nn-dev-arrow,
+.nn-dev:hover .nn-dev-arrow {
+  transform: rotate(180deg);
+  color: var(--nn-green);
+}
+.nn-dev.is-open .nn-dev-btn,
+.nn-dev:hover .nn-dev-btn {
+  color: var(--nn-maroon);
+}
+/* the panel – shows straight away, no waiting */
+.nn-dev-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  display: none;
+  width: 360px;
+  margin-top: 16px;
+  padding: 8px;
+  border-radius: 10px;
+  border-top: 3px solid var(--nn-maroon);
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(29, 29, 31, 0.18);
+  transform: translateX(-50%);
+}
+.nn-dev.is-open .nn-dev-panel,
+.nn-dev:hover .nn-dev-panel,
+.nn-dev:focus-within .nn-dev-panel {
+  display: block;
+}
+/* invisible bridge so the panel stays open while the mouse moves down */
+.nn-dev-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22px;
+  height: 22px;
+}
+/* small pointer on top of the panel */
+.nn-dev-tip {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 9px solid var(--nn-maroon);
+  transform: translateX(-50%);
+}
+.nn-dev-item {
+  position: relative;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  overflow: hidden;
+  color: var(--nn-ink);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+/* green slanted bar that slides in on hover */
+.nn-dev-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--nn-green);
+  transform: translateX(-6px);
+  transition: transform 0.2s ease;
+}
+.nn-dev-item:hover,
+.nn-dev-item.active {
+  background: #faf7f5;
+}
+.nn-dev-item:hover::before,
+.nn-dev-item.active::before {
+  transform: none;
+}
+.nn-dev-item + .nn-dev-item {
+  border-top: 1px solid #f0ebe8;
+}
+.nn-dev-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: rgba(110, 10, 14, 0.08);
+  border-radius: 10px;
+  color: var(--nn-maroon);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nn-dev-item:hover .nn-dev-icon,
+.nn-dev-item.active .nn-dev-icon {
+  background: var(--nn-maroon);
+  color: #fff;
+}
+.nn-dev-text {
+  flex: 1;
+  min-width: 0;
+}
+.nn-dev-text strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+.nn-dev-text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #6b6b72;
+}
+.nn-dev-go {
+  flex: none;
+  color: var(--nn-maroon);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.nn-dev-item:hover .nn-dev-go {
+  opacity: 1;
+  transform: none;
+}
+
+/* dark mode */
+[data-theme="dark"] .nn-dev-panel {
+  background: #1d1d1f;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .nn-dev-item {
+  color: #fff;
+}
+[data-theme="dark"] .nn-dev-item:hover,
+[data-theme="dark"] .nn-dev-item.active {
+  background: #2a2a2e;
+}
+[data-theme="dark"] .nn-dev-item + .nn-dev-item {
+  border-top-color: #2e2e33;
+}
+[data-theme="dark"] .nn-dev-text small {
+  color: rgba(255, 255, 255, 0.6);
+}
+[data-theme="dark"] .nn-dev-icon {
+  background: rgba(138, 172, 11, 0.15);
+  color: var(--nn-green);
+}
+
+/* ---------- "Our Developments" in the mobile drawer ---------- */
+.nn-drawer-dev-btn {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nn-drawer-dev-btn .nn-dev-arrow {
+  margin-left: auto;
+  align-self: center;
+}
+.nn-drawer-dev.is-open .nn-dev-arrow {
+  transform: rotate(180deg);
+  color: var(--nn-green);
+}
+.nn-drawer-sub {
+  display: none;
+  padding: 6px 0 10px 28px;
+}
+.nn-drawer-dev.is-open .nn-drawer-sub {
+  display: block;
+}
+.nn-drawer-sublink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nn-drawer-sublink svg {
+  color: var(--nn-green);
+}
+.nn-drawer-sublink svg:last-child {
+  margin-left: auto;
+}
+.nn-drawer-sublink:hover,
+.nn-drawer-sublink.active {
+  color: var(--nn-green);
+}
+
+/* ---------- Mobile menu ---------- */
+.nn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: rgba(20, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.nn-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.nn-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 86vw);
+  height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--nn-maroon);
+  color: #fff;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow-y: auto;
+}
+.nn-drawer.open {
+  transform: translateX(0);
+}
+.nn-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.nn-drawer-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nn-green);
+}
+.nn-drawer-close {
+  padding: 4px;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+.nn-drawer-link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.nn-drawer-link span {
+  color: var(--nn-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+.nn-drawer-link:hover,
+.nn-drawer-link.active {
+  color: var(--nn-green);
+  padding-left: 6px;
+}
+.nn-drawer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 14px;
+  background: var(--nn-green);
+  color: var(--nn-ink);
+  font-weight: 700;
+  text-decoration: none;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.nn-drawer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 28px;
+  font-size: 14px;
+}
+.nn-drawer-contact a,
+.nn-drawer-contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+/* ---------- Logo brand video ---------- */
+.nn-logo-video {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at center, rgba(110, 10, 14, 0.44), rgba(12, 12, 14, 0.96));
+  backdrop-filter: blur(12px);
+  animation: nn-video-fade 0.35s ease both;
+}
+.nn-logo-video-frame {
+  position: relative;
+  width: min(1100px, 100%);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #090909;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48);
+  animation: nn-video-reveal 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.nn-logo-video-player {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #090909;
+}
+.nn-logo-video-mark {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: auto;
+  height: 44px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  animation: nn-logo-arrive 1.1s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  pointer-events: none;
+}
+.nn-logo-video-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 29, 31, 0.82);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.nn-logo-video-close:hover {
+  background: var(--nn-maroon);
+  transform: scale(1.06);
+}
+@keyframes nn-video-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes nn-video-reveal {
+  from { opacity: 0; transform: scale(0.94) translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nn-logo-arrive {
+  0% { opacity: 0; transform: translateY(-16px) scale(0.78); }
+  55% { opacity: 1; transform: translateY(0) scale(1.08); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .nn-nav-menu {
+    display: contents;
+  }
+  .nn-links,
+  .nn-nav .nn-cta {
+    display: none;
+  }
+  .nn-theme-toggle {
+    margin-left: auto;
+  }
+  .nn-toggle {
+    display: block;
+    margin-left: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .nn-topbar-contact a[href^="mailto"],
+  .nn-topbar-contact span {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .nn-container {
+    padding: 0 16px;
+  }
+  .nn-topbar-contact {
+    display: none;
+  }
+  .nn-nav-inner {
+    height: 66px;
+  }
+  .nn-logo img {
+    height: 40px;
+  }
+  .nn-logo-video {
+    padding: 10px;
+  }
+  .nn-logo-video-mark {
+    top: 10px;
+    left: 10px;
+    height: 36px;
+  }
+  .nn-logo-video-close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nn-ticker-track,
+  .nn-logo-video,
+  .nn-logo-video-frame,
+  .nn-logo-video-mark {
+    animation: none;
+  }
+}

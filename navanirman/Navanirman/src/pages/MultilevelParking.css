@@ -1,0 +1,1405 @@
+/* Multilevel Car Parking page – same brand colours as the rest of the site */
+
+.mp-page {
+  --nn-maroon: #6e0a0e;
+  --nn-maroon-dark: #4a0609;
+  --nn-green: #8aac0b;
+  --nn-ink: #1d1d1f;
+  --nn-muted: #5f5f66;
+  --nn-line: #ebe6e3;
+  --nn-tint: #faf7f5;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--nn-ink);
+  text-align: left;
+}
+.mp-page *,
+.mp-page *::before,
+.mp-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- shared ---------- */
+.mp-section {
+  padding: 72px 40px;
+}
+.mp-section--tint {
+  background: var(--nn-tint);
+}
+.mp-section--dark {
+  background: linear-gradient(160deg, #1d1d1f 0%, #2a0305 100%);
+  color: #fff;
+}
+.mp-head {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+.mp-page h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.mp-head p,
+.mp-value-text > p,
+.mp-kbr-text > p {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--nn-muted);
+}
+.mp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nn-maroon);
+}
+.mp-kicker::before {
+  content: "";
+  width: 20px;
+  height: 6px;
+  background: var(--nn-green);
+  transform: skewX(-25deg);
+}
+.mp-kicker--light {
+  color: var(--nn-green);
+}
+.mp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.mp-btn:hover {
+  transform: translateY(-2px);
+}
+.mp-btn--green {
+  background: var(--nn-green);
+  color: var(--nn-ink);
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  flex-shrink: 0;
+}
+.mp-btn--green:hover {
+  background: #fff;
+}
+.mp-btn--ghost {
+  color: #fff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+.mp-btn--ghost:hover {
+  background: #fff;
+  color: var(--nn-maroon);
+}
+
+/* ===== 1. Hero ===== */
+.mp-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 72vh;
+  padding: 80px 40px;
+  overflow: hidden;
+  background: #1d1d1f;
+  color: #fff;
+}
+.mp-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mp-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 4, 6, 0.92) 0%, rgba(42, 3, 5, 0.75) 45%, rgba(0, 0, 0, 0.2) 100%);
+}
+.mp-hero-content {
+  position: relative;
+  max-width: 680px;
+  animation: mp-up 0.7s ease both;
+}
+.mp-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+.mp-crumbs a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+.mp-crumbs a:hover {
+  color: var(--nn-green);
+}
+.mp-hero .mp-kicker {
+  color: var(--nn-green);
+}
+.mp-hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(38px, 5vw, 66px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.mp-hero h1 span {
+  display: block;
+  color: var(--nn-green);
+}
+.mp-hero p {
+  max-width: 520px;
+  margin: 0 0 32px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+.mp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.mp-hero-play {
+  position: absolute;
+  right: 28px;
+  bottom: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.mp-hero-play svg {
+  fill: currentColor;
+}
+.mp-hero-play:hover {
+  background: var(--nn-green);
+  border-color: var(--nn-green);
+  color: var(--nn-ink);
+}
+
+/* section headings: second half in colour */
+.mp-head h2 span {
+  color: var(--nn-maroon);
+}
+
+/* ===== car drawings (colour comes from the car's "color") ===== */
+.car-front,
+.car-top {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.car-body {
+  fill: currentColor;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 0.8;
+}
+.car-glass {
+  fill: #9ec3d9;
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-width: 0.5;
+}
+.car-roof {
+  fill: currentColor;
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 0.6;
+  filter: brightness(0.85);
+}
+.car-mirror {
+  fill: currentColor;
+  filter: brightness(0.7);
+}
+.car-light {
+  fill: #fff4c2;
+}
+.car-tail {
+  fill: #e0242b;
+}
+.car-tyre {
+  fill: #18181a;
+}
+.car-grille {
+  fill: #2a2b2f;
+}
+.car-bumper {
+  fill: rgba(0, 0, 0, 0.22);
+}
+.car-plate {
+  fill: #f4f4f2;
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-width: 0.4;
+}
+.car-hub {
+  fill: #c9ccd1;
+}
+
+/* ===== 2. Same land, more cars ===== */
+.mp-land {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 56px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.mp-plot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  border: 3px dashed #cfc6bf;
+  border-radius: 14px;
+  background:
+    linear-gradient(rgba(110, 10, 14, 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(110, 10, 14, 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+    #fff;
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+/* ---------- real road through the flat car park ---------- */
+.mp-plot-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 43%;
+  height: 15%;
+  overflow: hidden;
+  /* black-and-white kerb stones on both edges */
+  border-top: 5px solid;
+  border-bottom: 5px solid;
+  border-image: repeating-linear-gradient(90deg, #f2f2f2 0 14px, #1d1d1f 14px 28px) 5;
+  background:
+    /* white edge lines */
+    linear-gradient(#f4f4f4, #f4f4f4) 0 5px / 100% 2px no-repeat,
+    linear-gradient(#f4f4f4, #f4f4f4) 0 calc(100% - 5px) / 100% 2px no-repeat,
+    /* yellow dashed centre line */
+    repeating-linear-gradient(90deg, #f5c518 0 22px, transparent 22px 40px) center / 100% 3px no-repeat,
+    /* asphalt grain */
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 7px 7px,
+    radial-gradient(rgba(0, 0, 0, 0.25) 1px, transparent 1.2px) 3px 4px / 9px 9px,
+    linear-gradient(180deg, #45464b, #36373b);
+  transition: opacity 0.5s ease;
+}
+/* painted direction arrows */
+.mp-plot-road::before,
+.mp-plot-road::after {
+  position: absolute;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.75);
+}
+.mp-plot-road::before {
+  content: "\2190"; /* ← */
+  top: 14%;
+  left: 18%;
+}
+.mp-plot-road::after {
+  content: "\2192"; /* → */
+  bottom: 14%;
+  right: 18%;
+}
+/* a car driving along the road */
+.mp-road-car {
+  position: absolute;
+  z-index: 1;
+  top: 58%;
+  left: -12%;
+  width: 6%;
+  aspect-ratio: 26 / 48;
+  transform: translateY(-50%) rotate(90deg);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+  animation: mp-drive 6s linear infinite;
+}
+@keyframes mp-drive {
+  from { left: -12%; }
+  to   { left: 110%; }
+}
+/* white parking-bay lines around the parked cars */
+.mp-plot-bays {
+  position: absolute;
+  left: 5.95%;
+  width: 89.6%;
+  height: 26%;
+  border-right: 2px solid #ffffff;
+  background: repeating-linear-gradient(90deg, #ffffff 0 2px, transparent 2px 12.5%);
+  transition: opacity 0.5s ease;
+}
+.mp-plot-bays--top {
+  top: 16%;
+  border-top: 2px solid #ffffff;
+}
+.mp-plot-bays--bottom {
+  top: 59%;
+  border-bottom: 2px solid #ffffff;
+}
+/* the plot is grey paving, so the white lines show */
+.mp-plot:not(.is-tower) {
+  background:
+    radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1.2px) 0 0 / 8px 8px,
+    #d9d6d1;
+}
+.mp-plot.is-tower .mp-plot-road,
+.mp-plot.is-tower .mp-plot-bays {
+  opacity: 0;
+}
+.mp-plot.is-tower .mp-road-car {
+  animation-play-state: paused;
+}
+
+/* steel tower frames, shown in tower mode */
+.mp-plot-frame {
+  position: absolute;
+  top: 8%;
+  bottom: 4%;
+  width: 12.5%;
+  border: 2px solid #b9c98a;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+.mp-plot.is-tower .mp-plot-frame {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.mp-pcar {
+  position: absolute;
+  width: 7.5%;
+  height: 20%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+  transition: left 0.9s cubic-bezier(0.6, 0, 0.2, 1), top 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+    width 0.9s ease, height 0.9s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+/* top view in the flat car park, front view in the towers */
+.mp-pcar .car-front {
+  display: none;
+}
+.mp-plot.is-tower .mp-pcar .car-top {
+  display: none;
+}
+.mp-plot.is-tower .mp-pcar .car-front {
+  display: block;
+}
+.mp-plot.is-tower .mp-pcar {
+  width: 6.2%;
+  height: 4.6%;
+}
+.mp-pcar.is-hidden {
+  opacity: 0;
+  transform: scale(0.3);
+}
+.mp-plot-size {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--nn-muted);
+}
+.mp-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--nn-tint);
+  border: 1px solid var(--nn-line);
+}
+.mp-toggle button {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--nn-muted);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.mp-toggle button.is-active {
+  background: var(--nn-maroon);
+  color: #fff;
+}
+.mp-count {
+  margin: 26px 0 22px;
+}
+.mp-count strong {
+  display: block;
+  font-size: clamp(72px, 9vw, 120px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--nn-maroon);
+  font-variant-numeric: tabular-nums;
+}
+.mp-count span {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--nn-muted);
+}
+.mp-bars {
+  display: grid;
+  gap: 12px;
+}
+.mp-bar {
+  display: grid;
+  grid-template-columns: 110px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.mp-bar i {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+  background: #cfc6bf;
+}
+.mp-bar--tower i {
+  background: linear-gradient(90deg, var(--nn-maroon), var(--nn-green));
+}
+.mp-bar b {
+  text-align: right;
+}
+.mp-note {
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #9a9aa0;
+}
+
+/* ===== 3. How a car gets parked ===== */
+.mp-how {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.mp-how-text h2 span,
+.mp-spec h2 span {
+  color: var(--nn-green);
+}
+.mp-rig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 34px;
+}
+.mp-rig-tower {
+  position: relative;
+  width: 150px;
+  height: 330px;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 0;
+  border-radius: 76px 76px 0 0;
+  background: repeating-linear-gradient(0deg, transparent 0 40px, rgba(255, 255, 255, 0.05) 40px 42px);
+}
+.mp-plat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 33px;
+  offset-path: path("M 45 40 L 45 270 A 30 30 0 0 0 105 270 L 105 40 A 30 30 0 0 0 45 40 Z");
+  offset-rotate: 0deg; /* platforms stay level */
+  offset-distance: calc(var(--base) + var(--turn));
+  transition: offset-distance 2.2s cubic-bezier(0.55, 0, 0.25, 1);
+}
+/* the platform tray */
+.mp-plat::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  height: 4px;
+  border-radius: 2px;
+  background: #8d8d93;
+}
+/* the car on the platform */
+.mp-plat .car-front {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+.mp-plat.is-empty .car-front {
+  display: none;
+}
+.mp-plat.is-yours .car-front {
+  filter: drop-shadow(0 0 8px rgba(138, 172, 11, 0.9));
+}
+.mp-rig-ground {
+  width: 240px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--nn-green);
+}
+.mp-rfid {
+  position: absolute;
+  right: calc(50% - 140px);
+  bottom: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.mp-rfid.is-on {
+  background: var(--nn-green);
+  color: var(--nn-ink);
+  animation: mp-ping 1s ease-out 2;
+}
+@keyframes mp-ping {
+  0%   { box-shadow: 0 0 0 0 rgba(138, 172, 11, 0.7); }
+  100% { box-shadow: 0 0 0 18px rgba(138, 172, 11, 0); }
+}
+.mp-rig-label {
+  position: absolute;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+.mp-rig-car {
+  display: inline-block;
+  width: 26px;
+  height: 20px;
+  filter: drop-shadow(0 0 6px rgba(138, 172, 11, 0.8));
+}
+.mp-steps {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-steps button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: inherit;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.mp-step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.mp-step-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+}
+.mp-step-text small {
+  display: none;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mp-steps li.is-done button {
+  color: rgba(255, 255, 255, 0.8);
+  border-left-color: rgba(138, 172, 11, 0.6);
+}
+.mp-steps li.is-active button {
+  background: rgba(138, 172, 11, 0.12);
+  border-color: rgba(138, 172, 11, 0.4);
+  border-left-color: var(--nn-green);
+  color: #fff;
+  transform: translateX(6px);
+}
+.mp-steps li.is-active .mp-step-icon {
+  background: var(--nn-green);
+  color: var(--nn-ink);
+}
+.mp-steps li.is-active small {
+  display: block;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ===== 4. Problem → answer flip cards ===== */
+.mp-flips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.mp-flip {
+  height: 280px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  perspective: 1000px;
+}
+.mp-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.3, 0.9, 0.3, 1.15);
+}
+.mp-flip.is-flipped .mp-flip-inner,
+.mp-flip:hover .mp-flip-inner {
+  transform: rotateY(180deg);
+}
+.mp-flip-front,
+.mp-flip-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 22px;
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.mp-flip em {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.mp-flip-front {
+  background: #fff;
+  border: 1px solid var(--nn-line);
+  color: var(--nn-ink);
+}
+.mp-flip-front em {
+  color: #b0a9a4;
+}
+.mp-flip-front svg {
+  color: #b0a9a4;
+}
+.mp-flip-front strong {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.mp-flip-back {
+  background: linear-gradient(150deg, #8a0d12, #4a0609);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  transform: rotateY(180deg);
+}
+.mp-flip-back em {
+  color: var(--nn-green);
+}
+.mp-flip-back svg {
+  color: var(--nn-green);
+}
+
+/* ===== 6. KBR Park blueprint ===== */
+.mp-bp-section {
+  --bp: #8fd0ff; /* blueprint line colour */
+  background:
+    linear-gradient(rgba(143, 208, 255, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(143, 208, 255, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(rgba(143, 208, 255, 0.12) 1px, transparent 1px) 0 0 / 140px 140px,
+    linear-gradient(90deg, rgba(143, 208, 255, 0.12) 1px, transparent 1px) 0 0 / 140px 140px,
+    linear-gradient(160deg, #0d2340 0%, #0a1a30 60%, #2a0507 140%);
+  color: #fff;
+}
+.mp-bp {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.mp-bp-sheet {
+  position: relative;
+  padding: 26px 22px 14px;
+  border: 2px solid rgba(143, 208, 255, 0.45);
+  outline: 1px solid rgba(143, 208, 255, 0.2);
+  outline-offset: 6px;
+}
+.mp-bp-sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.mp-bp-stamp {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 6px 10px;
+  border: 1px solid rgba(143, 208, 255, 0.5);
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bp);
+}
+.mp-bp-stamp b {
+  color: var(--nn-green);
+}
+/* lines start hidden and "draw" themselves */
+.bp-line,
+.bp-thin {
+  fill: none;
+  stroke: var(--bp);
+  stroke-linecap: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 2.2s ease;
+}
+.bp-line {
+  stroke-width: 2.5;
+}
+.bp-thin {
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+.bp-ground {
+  stroke: var(--nn-green);
+  stroke-width: 3;
+}
+.bp-tower .bp-line,
+.bp-tower .bp-thin {
+  transition-delay: var(--d);
+}
+.bp-car {
+  fill: rgba(143, 208, 255, 0.14);
+  stroke: var(--bp);
+  stroke-width: 1.6;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  transition-delay: calc(var(--d) + 1.4s);
+}
+.bp-dim text {
+  fill: var(--bp);
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transition: opacity 0.6s ease 2s;
+}
+.mp-bp.is-drawn .bp-line,
+.mp-bp.is-drawn .bp-thin {
+  stroke-dashoffset: 0;
+}
+.mp-bp.is-drawn .bp-car,
+.mp-bp.is-drawn .bp-dim text {
+  opacity: 1;
+}
+/* rotary platforms keep turning once drawn */
+.mp-bp.is-drawn .bp-tower {
+  animation: bp-hum 4s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes bp-hum {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.75; }
+}
+
+/* callout labels */
+.mp-bp-call {
+  position: absolute;
+  padding: 6px 12px;
+  border: 1px solid var(--bp);
+  background: rgba(10, 26, 48, 0.85);
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.mp-bp-call b {
+  font-size: 20px;
+  color: var(--nn-green);
+}
+/* little leader line from each label */
+.mp-bp-call::before {
+  content: "";
+  position: absolute;
+  width: 34px;
+  border-top: 1px dashed var(--bp);
+}
+.mp-bp-call--a { top: 10%; left: 33%; transition-delay: 2.4s; }
+.mp-bp-call--a::before { left: -34px; top: 50%; }
+.mp-bp-call--b { bottom: 21%; left: 2%; transition-delay: 2.7s; }
+.mp-bp-call--b::before { left: 50%; top: -14px; width: 0; height: 14px; border-top: 0; border-left: 1px dashed var(--bp); }
+.mp-bp-call--c { bottom: 21%; right: 2%; transition-delay: 3s; }
+.mp-bp-call--c::before { right: 50%; top: -14px; width: 0; height: 14px; border-top: 0; border-left: 1px dashed var(--bp); }
+.mp-bp-call--d { top: 22%; right: 1%; transition-delay: 3.3s; }
+.mp-bp-call--d::before { left: -34px; top: 50%; }
+.mp-bp.is-drawn .mp-bp-call {
+  opacity: 1;
+  transform: none;
+}
+
+/* title block on the right, like the corner box of a drawing */
+.mp-bp-info h2 span {
+  color: var(--nn-green);
+}
+.mp-bp-info > p {
+  margin: 14px 0 22px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+}
+.mp-bp-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid rgba(143, 208, 255, 0.5);
+  font-family: "Courier New", ui-monospace, monospace;
+}
+.mp-bp-table th,
+.mp-bp-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(143, 208, 255, 0.25);
+  font-size: 14px;
+  text-align: left;
+}
+.mp-bp-table th {
+  width: 36%;
+  border-right: 1px solid rgba(143, 208, 255, 0.25);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bp);
+}
+.mp-bp-table td {
+  font-weight: 700;
+  color: #fff;
+}
+.mp-bp-table tr {
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.mp-bp.is-drawn .mp-bp-table tr {
+  opacity: 1;
+  transform: none;
+}
+.mp-bp.is-drawn .mp-bp-table tr:nth-child(1) { transition-delay: 0.6s; }
+.mp-bp.is-drawn .mp-bp-table tr:nth-child(2) { transition-delay: 0.75s; }
+.mp-bp.is-drawn .mp-bp-table tr:nth-child(3) { transition-delay: 0.9s; }
+.mp-bp.is-drawn .mp-bp-table tr:nth-child(4) { transition-delay: 1.05s; }
+.mp-bp.is-drawn .mp-bp-table tr:nth-child(5) { transition-delay: 1.2s; }
+.mp-bp.is-drawn .mp-bp-table tr:nth-child(6) { transition-delay: 1.35s; }
+
+/* ===== 5. Call to action ===== */
+.mp-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 64px 40px;
+  padding: 44px 48px;
+  background: var(--nn-maroon);
+  color: #fff;
+}
+.mp-cta h2 {
+  font-size: clamp(22px, 2.4vw, 30px);
+}
+.mp-cta p {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@keyframes mp-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1000px) {
+  .mp-land,
+  .mp-how,
+  .mp-bp {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .mp-land-side {
+    text-align: center;
+  }
+  .mp-flips {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mp-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 700px) {
+  .mp-section,
+  .mp-hero {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .mp-section {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+  .mp-hero {
+    min-height: 0;
+    padding-top: 60px;
+    padding-bottom: 90px;
+  }
+  .mp-bar {
+    grid-template-columns: 96px 1fr 36px;
+    text-align: left;
+  }
+  .mp-flips {
+    grid-template-columns: 1fr;
+  }
+  .mp-flip {
+    height: 220px;
+  }
+  .mp-cta {
+    margin: 40px 18px;
+    padding: 32px 24px;
+  }
+  .mp-bp-call {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  .mp-bp-call b {
+    font-size: 14px;
+  }
+  .mp-bp-call::before {
+    display: none;
+  }
+  .mp-bp-stamp {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-hero-content,
+  .mp-rfid.is-on {
+    animation: none;
+  }
+  .mp-road-car {
+    animation: none;
+    left: 40%;
+  }
+  .mp-pcar,
+  .mp-plat,
+  .mp-flip-inner,
+  .bp-line,
+  .bp-thin,
+  .mp-bp-call,
+  .mp-bp-table tr {
+    transition: none;
+  }
+}
+
+/* ======================================================================
+   WHAT WE DO – a hoarding that builds itself through 5 stages
+   ====================================================================== */
+.wd-section {
+  background: #fff;
+}
+.wd-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ---------- the drawing ---------- */
+.wd-stage {
+  position: relative;
+  padding: 26px 26px 0;
+  border: 1px solid var(--nn-line);
+  background:
+    linear-gradient(rgba(110, 10, 14, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(110, 10, 14, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--nn-tint);
+  overflow: hidden;
+}
+.wd-stage-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 6px 12px;
+  background: var(--nn-maroon);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.wd-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wd-ground {
+  stroke: var(--nn-ink);
+  stroke-width: 3;
+}
+
+/* every layer fades / rises in when its stage is reached */
+.wd-l {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.wd-l.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* plan */
+.wd-pin path {
+  fill: var(--nn-maroon);
+}
+.wd-pin-dot {
+  fill: #fff;
+}
+.wd-pin-ring {
+  stroke: var(--nn-maroon);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.wd-pin.on path,
+.wd-pin.on circle {
+  animation: wd-bounce 1.4s ease-in-out infinite;
+}
+.wd-dash {
+  stroke: var(--nn-maroon);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+  opacity: 0;
+}
+.wd-dash.on {
+  opacity: 0.6;
+}
+
+/* develop */
+.wd-dim {
+  stroke: var(--nn-green);
+  stroke-width: 2;
+}
+.wd-dim text,
+.wd-board-big,
+.wd-board-small {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 800;
+  text-anchor: middle;
+  stroke: none;
+}
+.wd-dim text {
+  fill: var(--nn-green);
+  font-size: 12px;
+}
+
+/* construct */
+.wd-post {
+  fill: #6b6d74;
+}
+.wd-frame {
+  fill: #fff;
+  stroke: var(--nn-ink);
+  stroke-width: 4;
+}
+.wd-truss {
+  stroke: #9b9da3;
+  stroke-width: 2;
+}
+.wd-scaffold {
+  stroke: #c08a12;
+  stroke-width: 3;
+}
+.wd-hook {
+  stroke: var(--nn-ink);
+  stroke-width: 2;
+}
+.wd-scaffold.on .wd-hook {
+  animation: wd-swing 1.6s ease-in-out infinite alternate;
+  transform-origin: 270px 30px;
+}
+
+/* operate */
+.wd-board {
+  fill: var(--nn-maroon);
+  stroke: var(--nn-ink);
+  stroke-width: 4;
+}
+.wd-board-band {
+  fill: var(--nn-green);
+}
+.wd-board-big {
+  fill: #fff;
+  font-size: 26px;
+}
+.wd-board-small {
+  fill: #f1dcdc;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.wd-lamp-arm {
+  stroke: var(--nn-ink);
+  stroke-width: 3;
+}
+.wd-lamp {
+  fill: #ffe27a;
+}
+.wd-beam {
+  fill: rgba(255, 226, 122, 0.35);
+  stroke: none;
+}
+.wd-live.on .wd-beam {
+  animation: wd-glow 1.8s ease-in-out infinite alternate;
+}
+
+/* maintain */
+.wd-care {
+  stroke: var(--nn-ink);
+  stroke-width: 3;
+}
+.wd-head {
+  fill: var(--nn-green);
+  stroke: none;
+}
+.wd-badge {
+  fill: var(--nn-green);
+  stroke: none;
+}
+.wd-tick {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+/* progress bar */
+.wd-bar {
+  height: 6px;
+  margin: 16px -26px 0;
+  background: #ebe4de;
+}
+.wd-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--nn-green), var(--nn-maroon));
+  transition: width 0.6s ease;
+}
+
+/* ---------- the five stages ---------- */
+.wd-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 3px solid var(--nn-line);
+}
+.wd-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  padding: 16px 18px 16px 24px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  color: var(--nn-ink);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.wd-step::before {
+  /* marker on the line */
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 24px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 3px solid var(--nn-line);
+  background: #fff;
+  transition: all 0.3s ease;
+}
+.wd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wd-body strong {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a39c96;
+  transition: color 0.3s ease, font-size 0.3s ease;
+}
+.wd-body em {
+  max-height: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--nn-muted);
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+.wd-step:hover .wd-body strong {
+  color: var(--nn-ink);
+}
+.wd-step.is-done::before {
+  border-color: var(--nn-green);
+  background: var(--nn-green);
+}
+.wd-step.is-done .wd-body strong {
+  color: var(--nn-ink);
+}
+.wd-step.is-now {
+  background: var(--nn-tint);
+}
+.wd-step.is-now::before {
+  border-color: var(--nn-maroon);
+  background: var(--nn-maroon);
+  box-shadow: 0 0 0 5px rgba(110, 10, 14, 0.15);
+}
+.wd-step.is-now .wd-body strong {
+  font-size: 26px;
+  color: var(--nn-maroon);
+}
+.wd-step.is-now .wd-body em {
+  max-height: 80px;
+  opacity: 1;
+}
+/* small timer line under the current stage */
+.wd-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--nn-maroon);
+  transform-origin: left;
+  animation: wd-timer 3.5s linear forwards; /* same as STEP_TIME in MultilevelParking.tsx */
+}
+
+@keyframes wd-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes wd-swing {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
+@keyframes wd-glow {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+@keyframes wd-timer {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (max-width: 1000px) {
+  .wd-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .wd-stage {
+    padding: 20px 14px 0;
+  }
+  .wd-bar {
+    margin: 12px -14px 0;
+  }
+  .wd-step.is-now .wd-body strong {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-l,
+  .wd-step,
+  .wd-body em {
+    transition: none;
+  }
+  .wd-pin path,
+  .wd-pin circle,
+  .wd-hook,
+  .wd-beam,
+  .wd-timer {
+    animation: none !important;
+  }
+}

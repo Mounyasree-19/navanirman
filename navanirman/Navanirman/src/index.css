@@ -1,0 +1,249 @@
+/* Full-width layout */
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root {
+  background: #1f2937;
+  color: #f8fafc;
+}
+:root[data-theme="dark"] .nn-nav {
+  background: #1f2937;
+}
+:root[data-theme="dark"] .nn-link {
+  color: #e5e7eb;
+}
+:root[data-theme="dark"] .nn-theme-toggle {
+  background: #1f2937;
+  border-color: #374151;
+  color: #fbbf24;
+}
+:root[data-theme="dark"] .hm-page,
+:root[data-theme="dark"] .ow-page,
+:root[data-theme="dark"] .av-page {
+  background: #1f2937;
+  color: #f8fafc;
+}
+:root[data-theme="dark"] .hm-section,
+:root[data-theme="dark"] .ow-list,
+:root[data-theme="dark"] .ow-hero,
+:root[data-theme="dark"] .av-section {
+  background: #1f2937;
+  color: #f8fafc;
+}
+:root[data-theme="dark"] .hm-media-card,
+:root[data-theme="dark"] .hm-media-body,
+:root[data-theme="dark"] .hm-stats,
+:root[data-theme="dark"] .hm-stat,
+:root[data-theme="dark"] .hm-goal,
+:root[data-theme="dark"] .hm-cta,
+:root[data-theme="dark"] .ow-item-body {
+  background: #1f2937;
+  color: #f8fafc;
+  border-color: #374151;
+}
+
+/* ===== Unified dark mode ===== */
+:root[data-theme="dark"] {
+  --dark-surface: #1f2937;
+  --dark-surface-alt: #1f2937;
+  --dark-text: #f8fafc;
+  --dark-muted: #d1d5db;
+  --dark-border: #465364;
+  --nn-maroon: #1f2937;
+  --nn-green: #f8fafc;
+  --nn-ink: #f8fafc;
+  --nn-muted: #d1d5db;
+  --nn-line: #465364;
+  --nn-tint: #1f2937;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .hm-page,
+:root[data-theme="dark"] .ow-page,
+:root[data-theme="dark"] .adv-page,
+:root[data-theme="dark"] .ag-page,
+:root[data-theme="dark"] .pt-page,
+:root[data-theme="dark"] .mf-page,
+:root[data-theme="dark"] .ct-page,
+:root[data-theme="dark"] .cr-page,
+:root[data-theme="dark"] .ab-page {
+  background: var(--dark-surface) !important;
+  color: var(--dark-text) !important;
+}
+
+:root[data-theme="dark"] .nn-topbar,
+:root[data-theme="dark"] .nn-nav,
+:root[data-theme="dark"] .nn-drawer,
+:root[data-theme="dark"] .ft,
+:root[data-theme="dark"] .ft-cta,
+:root[data-theme="dark"] .hm-section,
+:root[data-theme="dark"] .ow-hero,
+:root[data-theme="dark"] .ow-list,
+:root[data-theme="dark"] .adv-section,
+:root[data-theme="dark"] .ag-section,
+:root[data-theme="dark"] .pt-section,
+:root[data-theme="dark"] .mf-hero,
+:root[data-theme="dark"] .mf-scale,
+:root[data-theme="dark"] .mf-compare,
+:root[data-theme="dark"] .ct-page,
+:root[data-theme="dark"] .ab-page,
+:root[data-theme="dark"] .ct-page main,
+:root[data-theme="dark"] .ab-page main {
+  background: var(--dark-surface) !important;
+  color: var(--dark-text) !important;
+  border-color: var(--dark-border) !important;
+}
+
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] h5,
+:root[data-theme="dark"] h6,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] strong,
+:root[data-theme="dark"] b,
+:root[data-theme="dark"] span,
+:root[data-theme="dark"] small,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] dt,
+:root[data-theme="dark"] dd,
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] td {
+  color: var(--dark-text) !important;
+}
+
+:root[data-theme="dark"] a,
+:root[data-theme="dark"] .nn-link,
+:root[data-theme="dark"] .nn-drawer-link,
+:root[data-theme="dark"] .nn-drawer-contact a,
+:root[data-theme="dark"] .nn-drawer-contact span,
+:root[data-theme="dark"] .ft-main a,
+:root[data-theme="dark"] .ft-main p,
+:root[data-theme="dark"] .ft-main h3,
+:root[data-theme="dark"] .ft-logo-text,
+:root[data-theme="dark"] .ft-tagline,
+:root[data-theme="dark"] .ft-bottom {
+  color: var(--dark-text) !important;
+}
+
+:root[data-theme="dark"] .nn-link.active,
+:root[data-theme="dark"] .nn-link:hover,
+:root[data-theme="dark"] .nn-drawer-link.active,
+:root[data-theme="dark"] .nn-drawer-link:hover {
+  color: #ffffff !important;
+  text-decoration-color: #ffffff;
+}
+
+:root[data-theme="dark"] .nn-nav::after,
+:root[data-theme="dark"] .nn-ticker-label,
+:root[data-theme="dark"] .nn-ticker-item::before,
+:root[data-theme="dark"] .mf-kicker::before,
+:root[data-theme="dark"] .hm-kicker::before,
+:root[data-theme="dark"] .ow-kicker::before,
+:root[data-theme="dark"] .adv-kicker::before,
+:root[data-theme="dark"] .ft-cta-kicker::before {
+  background: #f8fafc !important;
+}
+
+:root[data-theme="dark"] .nn-cta,
+:root[data-theme="dark"] .nn-drawer-cta,
+:root[data-theme="dark"] .hm-btn,
+:root[data-theme="dark"] .adv-btn,
+:root[data-theme="dark"] .ag-btn,
+:root[data-theme="dark"] .pt-btn,
+:root[data-theme="dark"] .mf-btn,
+:root[data-theme="dark"] .ct-btn,
+:root[data-theme="dark"] .ab-btn,
+:root[data-theme="dark"] .ow-btn,
+:root[data-theme="dark"] .ft-btn,
+:root[data-theme="dark"] .ft-btn--green,
+:root[data-theme="dark"] .ft-btn--outline {
+  background: var(--dark-surface) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dark-border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .hm-media-card,
+:root[data-theme="dark"] .hm-media-body,
+:root[data-theme="dark"] .hm-goal,
+:root[data-theme="dark"] .hm-stats,
+:root[data-theme="dark"] .hm-stat,
+:root[data-theme="dark"] .ow-item,
+:root[data-theme="dark"] .ow-item-img,
+:root[data-theme="dark"] .adv-card,
+:root[data-theme="dark"] .ag-card,
+:root[data-theme="dark"] .pt-card,
+:root[data-theme="dark"] .mf-state-card,
+:root[data-theme="dark"] .mf-table,
+:root[data-theme="dark"] .ct-card,
+:root[data-theme="dark"] .ab-card,
+:root[data-theme="dark"] .ow-lightbox-box,
+:root[data-theme="dark"] .hm-work-card,
+:root[data-theme="dark"] .mf-row,
+:root[data-theme="dark"] .adv-format,
+:root[data-theme="dark"] .ag-service,
+:root[data-theme="dark"] .pt-partner {
+  background: var(--dark-surface) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid var(--dark-border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] .ow-hover-card,
+:root[data-theme="dark"] .hm-work-label,
+:root[data-theme="dark"] .mf-hex,
+:root[data-theme="dark"] .adv-board,
+:root[data-theme="dark"] .ow-lightbox-text {
+  background: var(--dark-surface) !important;
+  color: var(--dark-text) !important;
+  border-color: var(--dark-border) !important;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--dark-muted) !important;
+}
+
+/* Make every photo share the same charcoal monochrome treatment. */
+:root[data-theme="dark"] img,
+:root[data-theme="dark"] .hm-media-img,
+:root[data-theme="dark"] .hm-work-img,
+:root[data-theme="dark"] .ow-item-img,
+:root[data-theme="dark"] .adv-page [style*="background-image"],
+:root[data-theme="dark"] .ag-page [style*="background-image"],
+:root[data-theme="dark"] .pt-page [style*="background-image"],
+:root[data-theme="dark"] .mf-page [style*="background-image"] {
+  filter: grayscale(0.35) brightness(0.78) contrast(1.08) saturate(0.75);
+  transition: filter 0.35s ease;
+}
+
+/* Keep the logo visible as solid white in dark mode. */
+:root[data-theme="dark"] .nn-logo img,
+:root[data-theme="dark"] .nn-logo-video-mark,
+:root[data-theme="dark"] .ft-logo img {
+  filter: brightness(0) invert(1) !important;
+}
+
+:root[data-theme="dark"] .ft-logo-mark i,
+:root[data-theme="dark"] .ft-logo-mark i + i,
+:root[data-theme="dark"] .ft-logo-mark i:last-child {
+  background: #ffffff !important;
+}

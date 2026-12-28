@@ -1,0 +1,1113 @@
+/* Foot Over Bridge page – simple and calm, same brand colours as the rest of the site */
+
+.fp-page {
+  --nn-maroon: #6e0a0e;
+  --nn-green: #8aac0b;
+  --nn-ink: #1d1d1f;
+  --nn-muted: #5f5f66;
+  --nn-line: #ebe6e3;
+  --nn-tint: #faf7f5;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--nn-ink);
+  text-align: left;
+}
+.fp-page *,
+.fp-page *::before,
+.fp-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- shared ---------- */
+.fp-section {
+  padding: 80px 40px;
+}
+.fp-section--tint {
+  background: var(--nn-tint);
+}
+.fp-head {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.fp-page h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.fp-page h2 span {
+  color: var(--nn-maroon);
+}
+.fp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nn-maroon);
+}
+.fp-kicker::before {
+  content: "";
+  width: 20px;
+  height: 6px;
+  background: var(--nn-green);
+  transform: skewX(-25deg);
+}
+.fp-kicker--light {
+  color: var(--nn-green);
+}
+.fp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.fp-btn--green {
+  flex-shrink: 0;
+  background: var(--nn-green);
+  color: var(--nn-ink);
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.fp-btn--green:hover {
+  background: #fff;
+}
+
+/* ======================================================================
+   shared extras for the new sections
+   ====================================================================== */
+.fp-head p {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--nn-muted);
+}
+.fp-head--light h2 {
+  color: #fff;
+}
+.fp-head--light h2 span {
+  color: var(--nn-green);
+}
+.fp-head--light p {
+  color: rgba(255, 255, 255, 0.75);
+}
+.fp-section--dark {
+  background: linear-gradient(160deg, #1d1d1f 0%, #2a0305 100%);
+  color: #fff;
+}
+
+/* ======================================================================
+   SAME ROAD – drag to compare
+   ====================================================================== */
+.fp-compare {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  aspect-ratio: 12 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 30px 60px rgba(29, 29, 31, 0.15);
+  user-select: none;
+}
+.fp-cmp-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* the "without" picture is cut at the handle */
+.fp-cmp-top {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.fp-cmp-sky {
+  fill: #e8f1f6;
+}
+.fp-cmp-top .fp-cmp-sky {
+  fill: #f1e6e2;
+}
+.fp-cmp-city {
+  fill: #cfd6dc;
+}
+.fp-cmp-path {
+  fill: #cdc6bc;
+}
+.fp-cmp-road {
+  fill: #45464b;
+}
+.fp-cmp-dash {
+  stroke: #f5c518;
+  stroke-width: 4;
+  stroke-dasharray: 34 24;
+}
+.fp-cmp-stairs {
+  fill: #9aa3ad;
+}
+.fp-cmp-col {
+  fill: #6b737e;
+}
+.fp-cmp-deck {
+  fill: #c9ccd1;
+}
+.fp-cmp-panel {
+  fill: var(--nn-maroon);
+}
+.fp-cmp-panel-text {
+  fill: #fff;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+.fp-cmp-roof {
+  fill: none;
+  stroke: var(--nn-maroon);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.fp-cmp-post {
+  stroke: #6b737e;
+  stroke-width: 3;
+}
+.fp-cmp-speed {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.fp-cmp-warn path {
+  fill: #f5c518;
+  stroke: #1d1d1f;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.fp-cmp-warn rect,
+.fp-cmp-warn circle {
+  fill: #1d1d1f;
+}
+.fp-cmp-honk rect {
+  fill: #fff;
+  stroke: #c9343a;
+  stroke-width: 3;
+}
+.fp-cmp-honk text {
+  fill: #c9343a;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+.fp-cmp-tag {
+  position: absolute;
+  top: 16px;
+  z-index: 2;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  pointer-events: none;
+}
+.fp-cmp-tag--bad {
+  left: 16px;
+  background: #c9343a;
+}
+.fp-cmp-tag--good {
+  right: 16px;
+  background: var(--nn-green);
+  color: var(--nn-ink);
+}
+.fp-cmp-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  z-index: 2;
+  width: 4px;
+  margin-left: -2px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+.fp-cmp-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--nn-maroon);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+/* invisible slider on top does the dragging (works with mouse, touch and keyboard) */
+.fp-cmp-range {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.fp-cmp-range:focus-visible + .fp-cmp-line,
+.fp-compare:focus-within .fp-cmp-knob {
+  outline: 3px solid var(--nn-green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .fp-compare {
+    aspect-ratio: 4 / 3;
+  }
+  .fp-cmp-scene {
+    width: 160%;
+    left: -30%;
+  }
+  .fp-cmp-tag {
+    top: 10px;
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+  .fp-cmp-tag--bad { left: 10px; }
+  .fp-cmp-tag--good { right: 10px; }
+  .fp-cmp-knob {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ======================================================================
+   NEW LOOK – shared
+   ====================================================================== */
+.fp-section--dark h2 span {
+  color: var(--nn-green);
+}
+.fp-crumbs,
+.hb-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+.fp-crumbs a,
+.hb-crumbs a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+.hb-crumbs a:hover {
+  color: var(--nn-green);
+}
+.fp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.fp-btn--ghost {
+  color: #fff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+.fp-btn--ghost:hover {
+  background: #fff;
+  color: var(--nn-maroon);
+}
+
+/* ======================================================================
+   BUILD STORY – one big picture that builds itself
+   ====================================================================== */
+.fp-story {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.fp-story-stage {
+  position: relative;
+  padding: 26px 26px 0;
+  border: 1px solid var(--nn-line);
+  background:
+    linear-gradient(rgba(110, 10, 14, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(110, 10, 14, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--nn-tint);
+  overflow: hidden;
+}
+.fp-story-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 6px 12px;
+  background: var(--nn-maroon);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.fp-story-pic {
+  margin-top: 26px;
+  animation: fp-pic-in 0.6s ease both;
+}
+@keyframes fp-pic-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+.fp-story-bar {
+  height: 6px;
+  margin: 18px -26px 0;
+  background: #ebe4de;
+}
+.fp-story-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--nn-green), var(--nn-maroon));
+  transition: width 0.6s ease;
+}
+.fp-story-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 3px solid var(--nn-line);
+}
+.fp-story-steps button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 13px 18px 13px 24px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.fp-story-steps button::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 20px;
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--nn-line);
+  border-radius: 50%;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+.fp-story-steps strong {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a39c96;
+  transition: color 0.3s ease, font-size 0.3s ease;
+}
+.fp-story-steps em {
+  max-height: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--nn-muted);
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+.fp-story-steps button.is-done::before {
+  border-color: var(--nn-green);
+  background: var(--nn-green);
+}
+.fp-story-steps button.is-done strong {
+  color: var(--nn-ink);
+}
+.fp-story-steps button.is-now {
+  background: var(--nn-tint);
+}
+.fp-story-steps button.is-now::before {
+  border-color: var(--nn-maroon);
+  background: var(--nn-maroon);
+  box-shadow: 0 0 0 5px rgba(110, 10, 14, 0.15);
+}
+.fp-story-steps button.is-now strong {
+  font-size: 22px;
+  color: var(--nn-maroon);
+}
+.fp-story-steps button.is-now em {
+  max-height: 80px;
+  opacity: 1;
+}
+.fp-story-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--nn-maroon);
+  transform-origin: left;
+  animation: fp-timer 3.5s linear forwards;
+}
+@keyframes fp-timer {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ======================================================================
+   HERO – your photo full screen (same style as the Multilevel Parking page)
+   ====================================================================== */
+.fh {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 74vh;
+  padding: 80px 40px;
+  overflow: hidden;
+  background: #1d1d1f;
+  color: #fff;
+}
+.fh-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fh-zoom 22s ease-in-out infinite alternate; /* slow camera move, like video */
+}
+@keyframes fh-zoom {
+  from { transform: scale(1.02) translateX(0); }
+  to   { transform: scale(1.14) translateX(-2%); }
+}
+.fh-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 4, 6, 0.93) 0%, rgba(42, 3, 5, 0.78) 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+.fh-content {
+  position: relative;
+  max-width: 680px;
+  animation: fh-up 0.7s ease both;
+}
+@keyframes fh-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+.fh-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+.fh-crumbs a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+.fh-crumbs a:hover {
+  color: var(--nn-green);
+}
+.fh h1 {
+  margin: 0 0 18px;
+  font-size: clamp(38px, 5vw, 66px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.fh h1 span {
+  display: block;
+  color: var(--nn-green);
+}
+.fh p {
+  max-width: 520px;
+  margin: 0 0 32px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+.fh-badge {
+  position: absolute;
+  right: 28px;
+  bottom: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+.fh-badge svg {
+  color: var(--nn-green);
+}
+
+/* ======================================================================
+   MOVING TRAFFIC (compare scene + brand scene)
+   ====================================================================== */
+.fp-move--r {
+  animation: fp-drive-r 7s linear infinite;
+}
+.fp-move--l {
+  animation: fp-drive-l 8.4s linear infinite;
+}
+@keyframes fp-drive-r {
+  from { transform: translateX(-160px); }
+  to   { transform: translateX(1260px); }
+}
+@keyframes fp-drive-l {
+  from { transform: translateX(1260px); }
+  to   { transform: translateX(-160px); }
+}
+/* stuck in a jam: cars only creep forward and stop */
+.fp-inch {
+  animation: fp-inch 2.4s ease-in-out infinite;
+}
+.fp-inch--l {
+  animation-name: fp-inch-l;
+}
+@keyframes fp-inch {
+  0%, 60%, 100% { transform: translateX(0); }
+  30%           { transform: translateX(10px); }
+}
+@keyframes fp-inch-l {
+  0%, 60%, 100% { transform: translateX(0); }
+  30%           { transform: translateX(-10px); }
+}
+.fp-cmp-honk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fp-honk 1.6s ease-in-out infinite;
+}
+.fp-cmp-honk--2 {
+  animation-delay: 0.8s;
+}
+@keyframes fp-honk {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.12); opacity: 0.75; }
+}
+/* people walking across the bridge */
+.fp-cmp-walk {
+  animation: fp-cmp-walk 12s linear infinite alternate;
+}
+.fp-cmp-walk--back {
+  animation-direction: alternate-reverse;
+}
+@keyframes fp-cmp-walk {
+  from { transform: translateX(-140px); }
+  to   { transform: translateX(160px); }
+}
+
+/* ======================================================================
+   NEED A SAFE CROSSING – pedestrian signal with a countdown
+   ====================================================================== */
+.fp-signal-cta {
+  position: relative;
+  margin-top: 0;
+  padding: 72px 40px 0;
+  background:
+    radial-gradient(circle at 15% 30%, rgba(201, 52, 58, 0.25), transparent 45%),
+    linear-gradient(160deg, #1d1d1f 0%, #2a0305 100%);
+  color: #fff;
+  transition: background 0.6s ease;
+}
+.fp-signal-cta.is-walk {
+  background:
+    radial-gradient(circle at 15% 30%, rgba(138, 172, 11, 0.3), transparent 45%),
+    linear-gradient(160deg, #1d1d1f 0%, #18240a 100%);
+}
+.fp-signal-cta-in {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding-bottom: 64px;
+}
+.fp-bigsignal {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: #0d0d0f;
+  box-shadow: inset 0 0 0 3px #2c2c30, 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+.fp-big-lamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  background: #19191c;
+}
+.fp-big-lamp svg {
+  width: 38px;
+  height: 64px;
+  transition: fill 0.3s ease, filter 0.3s ease;
+}
+.fp-big-lamp--red svg {
+  fill: #ff3b30;
+  filter: drop-shadow(0 0 10px rgba(255, 59, 48, 0.9));
+}
+.fp-big-lamp--green svg {
+  fill: #1f3008;
+}
+.fp-signal-cta.is-walk .fp-big-lamp--red svg {
+  fill: #3a1214;
+  filter: none;
+}
+.fp-signal-cta.is-walk .fp-big-lamp--green svg {
+  fill: #b8ff3c;
+  filter: drop-shadow(0 0 12px rgba(184, 255, 60, 0.9));
+}
+.fp-big-count {
+  grid-column: 1 / -1;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: #19191c;
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.1em;
+  color: #ff6a3d;
+  text-shadow: 0 0 12px rgba(255, 106, 61, 0.8);
+}
+.fp-signal-cta.is-walk .fp-big-count {
+  color: #b8ff3c;
+  text-shadow: 0 0 12px rgba(184, 255, 60, 0.8);
+}
+.fp-signal-cta-text {
+  flex: 1;
+}
+.fp-signal-cta-state {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 59, 48, 0.15);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff8a80;
+}
+.fp-signal-cta.is-walk .fp-signal-cta-state {
+  background: rgba(138, 172, 11, 0.2);
+  color: #b8ff3c;
+}
+.fp-signal-cta h2 {
+  font-size: clamp(24px, 2.8vw, 36px);
+}
+.fp-signal-cta p {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+.fp-signal-cta.is-walk .fp-signal-cta-btn {
+  box-shadow: 0 0 30px rgba(184, 255, 60, 0.6);
+}
+
+/* ======================================================================
+   WHY A FOOT OVER BRIDGE WORKS – photo zooms into each point
+   ====================================================================== */
+.pf-section {
+  background: #fff;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 56px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.pf-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #1d1d1f;
+  box-shadow: 0 30px 70px rgba(29, 29, 31, 0.22);
+}
+.pf-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform-origin: var(--focus);
+  transform: scale(1);
+  transition: opacity 0.9s ease;
+}
+/* the active photo slowly moves in on its part of the bridge */
+.pf-frame img.is-active {
+  opacity: 1;
+  animation: pf-zoom 5s ease-out forwards;
+}
+@keyframes pf-zoom {
+  from { transform: scale(1.02); }
+  to   { transform: scale(var(--zoom)); }
+}
+.pf-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+.pf-caption {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--nn-maroon);
+  animation: pf-cap 0.5s ease both;
+}
+.pf-caption svg {
+  color: var(--nn-green);
+}
+@keyframes pf-cap {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.pf-text h2 {
+  margin-bottom: 24px;
+}
+.pf-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-list button {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  overflow: hidden;
+  border: 1px solid var(--nn-line);
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  text-align: left;
+  color: var(--nn-ink);
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.pf-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(110, 10, 14, 0.07);
+  color: var(--nn-maroon);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.pf-body strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 42px;
+}
+.pf-body small {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--nn-muted);
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+.pf-list li.is-active button {
+  border-color: rgba(110, 10, 14, 0.35);
+  background: var(--nn-tint);
+  box-shadow: 0 14px 30px rgba(110, 10, 14, 0.1);
+}
+.pf-list li.is-active .pf-icon {
+  background: var(--nn-maroon);
+  color: #fff;
+}
+.pf-list li.is-active .pf-body strong {
+  line-height: 1.3;
+  margin: 2px 0 6px;
+  color: var(--nn-maroon);
+}
+.pf-list li.is-active .pf-body small {
+  max-height: 90px;
+  opacity: 1;
+}
+.pf-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--nn-green);
+  transform-origin: left;
+  animation: pf-timer 5s linear forwards;
+}
+@keyframes pf-timer {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ======================================================================
+   EVERYTHING A SAFE CROSSING NEEDS – photo grid
+   ====================================================================== */
+.pg-section {
+  background: var(--nn-tint);
+}
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 230px;
+  gap: 18px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.pg-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #1d1d1f;
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(29, 29, 31, 0.15);
+}
+/* one big tile and one wide tile for a magazine-style layout */
+.pg-tile--0 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.pg-tile--5,
+.pg-tile--6 {
+  grid-column: span 2;
+}
+.pg-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  transition: transform 0.8s ease;
+}
+.pg-tile:hover .pg-img {
+  transform: scale(1.08);
+}
+.pg-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 20%, rgba(20, 4, 6, 0.88) 100%);
+  transition: background 0.4s ease;
+}
+.pg-tile:hover .pg-shade {
+  background: linear-gradient(180deg, rgba(110, 10, 14, 0.25) 0%, rgba(42, 3, 5, 0.92) 100%);
+}
+.pg-body {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+}
+.pg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--nn-green);
+  color: var(--nn-ink);
+}
+.pg-body h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.pg-tile--0 .pg-body h3 {
+  font-size: 28px;
+}
+.pg-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ======================================================================
+   WHAT A CITY GAINS – photo band with glass cards
+   ====================================================================== */
+.pv-section {
+  position: relative;
+  padding: 96px 40px;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* the photo stays still while the page scrolls */
+  color: #fff;
+}
+.pv-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(42, 3, 5, 0.9) 0%, rgba(20, 20, 24, 0.82) 100%);
+}
+.pv-in {
+  position: relative;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+.pv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pv-grid li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.pv-grid li:hover {
+  border-color: var(--nn-green);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-4px);
+}
+.pv-grid svg {
+  flex-shrink: 0;
+  color: var(--nn-green);
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1000px) {
+  .fp-story,
+  .pf-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .pg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pg-tile--5 {
+    grid-column: span 1;
+  }
+  .pv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fp-signal-cta-in {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 700px) {
+  .fp-section {
+    padding: 56px 18px;
+  }
+  .fh {
+    min-height: 0;
+    padding: 60px 18px 96px;
+  }
+  .fh-badge {
+    left: 18px;
+    right: auto;
+    bottom: 22px;
+    font-size: 12px;
+  }
+  .pg-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+  .pg-tile--0,
+  .pg-tile--6 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .pg-tile--0 .pg-body h3 {
+    font-size: 20px;
+  }
+  .pv-section {
+    padding: 64px 18px;
+    background-attachment: scroll;
+  }
+  .pv-grid {
+    grid-template-columns: 1fr;
+  }
+  .fp-signal-cta {
+    padding: 56px 18px 0;
+  }
+  .fp-signal-cta-in {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 48px;
+  }
+  .fp-big-lamp {
+    width: 64px;
+    height: 64px;
+  }
+  .fp-big-lamp svg {
+    width: 30px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fh-img,
+  .fh-content,
+  .fp-move--r,
+  .fp-move--l,
+  .fp-inch,
+  .fp-cmp-honk,
+  .fp-cmp-walk,
+  .pf-frame img.is-active,
+  .pf-caption,
+  .pf-timer,
+  .fp-story-pic,
+  .fp-story-timer {
+    animation: none;
+  }
+}
